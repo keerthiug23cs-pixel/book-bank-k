@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue Book</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+
+            /* Background Image */
+            background-image: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Dark overlay */
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 300px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: orange;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkorange;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="box">
+
+    <h2>📕 Issue Book</h2>
+
+    <input type="text" id="studentName" placeholder="Student Name">
+    <input type="text" id="bookName" placeholder="Book Name">
+    <input type="date" id="issueDate">
+
+    <button onclick="issueBook()">Issue Book</button>
+
+    <a href="index.html">⬅ Back to Home</a>
+
+</div>
+
+</div>
+
+<script>
+function issueBook() {
+
+    let student = document.getElementById("studentName").value;
+    let book = document.getElementById("bookName").value;
+    let date = document.getElementById("issueDate").value;
+
+    if (student === "" || book === "" || date === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let issue = {
+        student: student,
+        book: book,
+        date: date
+    };
+
+    let issues = JSON.parse(localStorage.getItem("issuedBooks")) || [];
+
+    issues.push(issue);
+
+    localStorage.setItem("issuedBooks", JSON.stringify(issues));
+
+    alert("Book Issued Successfully! 📕");
+
+    document.getElementById("studentName").value = "";
+    document.getElementById("bookName").value = "";
+    document.getElementById("issueDate").value = "";
+}
+</script>
+
+</body>
+</html>
